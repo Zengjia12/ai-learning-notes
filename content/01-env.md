@@ -1,107 +1,94 @@
-# 环境准备：四件套装好再动手
+# 环境准备
 
-做 AI 项目需要的最小环境其实就四样：**Node.js**（跑前端工具链）、**Git**（版本管理与部署）、**VS Code**（写代码）、**一个终端**。Python 只在做数据处理或后端时才需要，第一轮可以先不装。
+需要四样东西：Node.js、Git、VS Code、一个终端。Python 等真要用的时候再装，前面用不上。
 
-## 1. Node.js
+## Node.js
 
-去 [nodejs.org](https://nodejs.org) 下载 LTS 版本。安装时**务必勾选**「Add to PATH」，Windows 上这一步不勾，后面所有命令都会提示找不到。
+去 nodejs.org 下 LTS 版本。安装过程里有个"Add to PATH"的勾，默认是勾上的，别手滑取消。取消了之后所有命令都会提示找不到 node，而且你多半会以为是安装没成功，重装一遍还是这样。
 
-装完打开一个**新的**终端窗口（旧窗口不会刷新环境变量），执行：
+装完开一个新的终端窗口再验证。已经开着的窗口读的还是旧的环境变量，敲进去只会得到 command not found。
 
 ```bash
 node -v
 npm -v
 ```
 
-正常输出类似 `v22.23.4` 和 `10.9.0`。版本号第一位大于等于 18 就行。
+版本号第一位到 18 以上就够，不用追最新。
 
-::: warn 为什么必须开新窗口
-环境变量是进程启动时读取的。你装完 Node 时，已经开着的终端还拿着旧的 PATH，所以会提示 `node: command not found`。关掉重开，或者重启 VS Code。
-:::
+## Git
 
-## 2. Git
+git-scm.com 下载，一路默认选项。
 
-去 [git-scm.com](https://git-scm.com) 下载安装，一路默认选项即可。装完验证：
-
-```bash
-git --version
-```
-
-然后是**最关键的一步**——配置身份。Git 每次提交都会记录作者信息，没配的话提交会失败或者显示成乱码：
+装完先配身份。这步不配，后面第一次提交就会失败，提示 `Please tell me who you are`：
 
 ```bash
 git config --global user.name "你的名字"
 git config --global user.email "你的邮箱@example.com"
 ```
 
-这里的邮箱最好和你 GitHub 注册邮箱一致，这样 GitHub 才能把提交算到你的账号头上（贡献图才会变绿）。
+邮箱最好用 GitHub 注册那个。用别的也能提交，只是在 GitHub 上看作者是灰的，不计入贡献记录。
 
-顺便把换行符问题解决掉，不然 Windows 和 Mac 协作时会整文件显示为修改：
+顺手把换行符处理一下：
 
 ```bash
 git config --global core.autocrlf true
 ```
 
-检查一下配置结果：
+不配这个，Windows 和 Mac 之间来回改同一个文件时，整个文件都会显示成已修改，diff 里全是红绿一片，根本看不出你实际改了什么。
+
+配完看一眼：
 
 ```bash
 git config --global --list
 ```
 
-## 3. VS Code
+## VS Code
 
-去 [code.visualstudio.com](https://code.visualstudio.com) 下载。装完建议装这几个扩展：
+官网下载安装。装完可以补几个扩展，不是必须，但用起来顺手很多：
 
-| 扩展 | 作用 |
-| --- | --- |
-| Chinese (Simplified) | 界面汉化 |
-| Codex 或 Copilot | AI 补全与对话 |
-| GitLens | 在编辑器里看每行代码是谁改的 |
-| Live Server | 右键一键起本地服务器预览页面 |
-| Prettier | 保存时自动格式化代码 |
+- Chinese (Simplified)：界面汉化
+- Codex 或 Copilot：AI 补全和对话
+- GitLens：在编辑器里直接看每行代码是谁改的
+- Live Server：右键起本地服务器，改代码自动刷新
+- Prettier：保存时自动格式化
 
-配好「保存时格式化」：设置里搜索 `format on save`，勾上。这一条能避免大量缩进不一致的 diff。
+Prettier 装完去设置里搜 `format on save`，勾上。缩进不一致的 diff 大部分是这么来的。
 
-## 4. 终端
+## 终端
 
-Windows 上推荐用 **PowerShell** 或 Git Bash，两个都在装了 Git 之后就有。注意两者语法不一样：
+Windows 上 Git 装完就有 Git Bash，用起来和 macOS 的终端比较接近。PowerShell 也能用，但语法不一样，复制粘贴别人的命令时容易出错：
 
 ```bash
-# PowerShell
-Get-ChildItem
-$env:USERPROFILE
-
 # Git Bash / macOS / Linux
 ls -la
 echo $HOME
 ```
 
-这份笔记里的命令默认用 Git Bash / macOS / Linux 写法，Windows 特有差异我会单独标注。
-
-## 目录规划
-
-建议在磁盘上建一个固定目录放代码，例如：
-
+```powershell
+# PowerShell
+Get-ChildItem
+$env:USERPROFILE
 ```
+
+这份笔记里的命令默认用第一种写法。用 PowerShell 遇到不认识的命令，换成 Git Bash 试一下。
+
+## 目录放哪
+
+在磁盘上建一个固定目录放代码：
+
+```text
 D:\code\
   ├─ homework-01\
-  ├─ homework-02\
-  └─ playground\       # 随便试试的东西放这里
+  ├─ playground\
+  └─ ...
 ```
 
-**不要**放在桌面或「下载」文件夹里，也不要放在同步盘（OneDrive / 坚果云）里——同步盘会在 Git 写入时锁文件，导致莫名其妙的 `index.lock` 错误。
+别放桌面，也别放"下载"文件夹，更别放 OneDrive 或坚果云这类同步盘。同步盘会在 Git 写入时锁住文件，报 `index.lock` 已存在的错误，这个错误还特别难排查。
 
-## 自检清单
+## 我这里踩过的
 
-- [ ] `node -v` 输出版本号（≥ 18）
-- [ ] `npm -v` 输出版本号
-- [ ] `git --version` 输出 2.x
-- [ ] `git config --global --list` 能看到 `user.name` 和 `user.email`
-- [ ] VS Code 能正常打开文件夹，扩展已装
-- [ ] 有一个全英文、无空格的代码目录
+`node` 提示不是内部或外部命令，八成是安装时没勾 Add to PATH。
 
-::: danger 常见的三个坑
-1. `node` 不是内部或外部命令 → 没勾 Add to PATH，重装或手动加环境变量。
-2. `git commit` 提示 `Please tell me who you are` → 没配 `user.name` / `user.email`。
-3. 终端里中文显示成乱码 → Windows 终端编码问题，执行 `chcp 65001` 切到 UTF-8。
-:::
+`git commit` 提示不知道你是谁，是没配 `user.name` 和 `user.email`。
+
+终端里中文变成乱码，是 Windows 的编码问题，执行 `chcp 65001` 切到 UTF-8 就好。

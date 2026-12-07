@@ -222,7 +222,7 @@
 
     var cards = CHAPTERS.map(function (ch, idx) {
       return '<a class="card' + (readSet.has(ch.key) ? ' is-read' : '') + '" href="#/' + ch.key + '">' +
-        '<div class="card__top"><span class="card__num">CH ' + pad(idx + 1) + '</span></div>' +
+        '<div class="card__top"><span class="card__num">' + pad(idx + 1) + '</span></div>' +
         '<h3 class="card__title">' + escapeHtml(ch.shortTitle) + '</h3>' +
         '<p class="card__desc">' + escapeHtml(ch.excerpt) + '</p>' +
         '<div class="card__meta">' + ch.minutes + ' 分钟阅读</div>' +
@@ -231,28 +231,24 @@
 
     docEl.innerHTML =
       '<div class="home">' +
-        '<span class="home__eyebrow">Learning Notes</span>' +
-        '<h1>用 AI 把想法<br><span>变成一个上线的项目</span></h1>' +
-        '<p class="home__lead">这是一份完整的实操记录：从把 DeepSeek 配进 Codex，到在本地写出第一个页面，' +
-        '再到交作业、推上 GitHub、生成公网链接。每一步都写清了命令、易错点和排查方法。</p>' +
+        '<span class="home__eyebrow">学习笔记</span>' +
+        '<h1>从配环境<br><span>到一个能打开的网站</span></h1>' +
+        '<p class="home__lead">把 DeepSeek 接进 Codex，写出第一个页面，再推上 GitHub 拿到链接。' +
+        '每一步都记了实际敲的命令、容易写错的地方，以及出错之后往哪查。</p>' +
         '<div class="home__actions">' +
           '<a class="btn btn--primary" href="#/' + last.key + '">' +
-            (readSet.size ? '继续阅读：' + escapeHtml(last.shortTitle) : '从头开始阅读') +
+            (readSet.size ? '继续看：' + escapeHtml(last.shortTitle) : '从头开始') +
             '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
           '</a>' +
-          '<button class="btn btn--ghost" id="homeSearch" type="button">搜索关键词</button>' +
+          '<button class="btn btn--ghost" id="homeSearch" type="button">搜一下</button>' +
         '</div>' +
-        '<div class="home__stats">' +
-          '<div class="stat"><div class="stat__num">' + CHAPTERS.length + '</div><div class="stat__label">章节</div></div>' +
-          '<div class="stat"><div class="stat__num">' + totalMin + '</div><div class="stat__label">分钟总时长</div></div>' +
-          '<div class="stat"><div class="stat__num">' + codeCount + '</div><div class="stat__label">可复制代码片段</div></div>' +
-          '<div class="stat"><div class="stat__num">' + readSet.size + '</div><div class="stat__label">已读章节</div></div>' +
-        '</div>' +
-        '<div class="home__section-title"><h2>全部章节</h2><span>按学习顺序排列</span></div>' +
+        '<p class="home__meta">共 ' + CHAPTERS.length + ' 章，约 ' + totalMin + ' 分钟，' + codeCount + ' 段代码' +
+          (readSet.size ? '，已看 ' + readSet.size + ' 章' : '') + '</p>' +
+        '<div class="home__section-title"><h2>全部内容</h2><span>建议按顺序看</span></div>' +
         '<div class="cards">' + cards + '</div>' +
-        '<div class="home__note"><strong>关于这份笔记：</strong>内容来自实际动手过程，命令和配置均经过验证。' +
-        '遇到报错时，先看「常见问题」一节，再回对应章节核对配置。' +
-        '笔记源文件为 Markdown，改完执行 <code>node build.mjs</code> 重新生成页面。</div>' +
+        '<div class="home__note">内容都是照着做过的，命令可以直接复制。' +
+        '遇到报错先翻最后一节的零散问题，那里放的多半是配置写错或者路径不对。' +
+        '笔记源文件是 Markdown，改完执行 <code>node build.mjs</code> 重新生成。</div>' +
       '</div>';
 
     pagerEl.innerHTML = '';

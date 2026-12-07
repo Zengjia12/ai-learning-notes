@@ -406,34 +406,12 @@ html[data-theme="dark"] .icon-moon { display: none; }
   padding-bottom: 20px;
   border-bottom: 1px solid var(--border);
 }
-.doc h1::before {
-  content: "";
-  display: block;
-  width: 34px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--accent);
-  margin-bottom: 18px;
-}
 .doc h2 {
   font-size: 21px;
   font-weight: 650;
   letter-spacing: -.2px;
-  margin: 44px 0 14px;
+  margin: 42px 0 14px;
   scroll-margin-top: calc(var(--topbar-h) + 20px);
-  position: relative;
-}
-.doc h2::after {
-  content: "";
-  position: absolute;
-  left: -18px;
-  top: 50%;
-  width: 3px;
-  height: 15px;
-  margin-top: -8px;
-  border-radius: 2px;
-  background: var(--accent);
-  opacity: .28;
 }
 .doc h3 {
   font-size: 17px;
@@ -521,18 +499,6 @@ html[data-theme="dark"] .doc :not(pre) > code {
   border: none;
 }
 .code-block code { font-family: inherit; }
-
-.code-lang {
-  position: absolute;
-  top: 9px;
-  right: 74px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .6px;
-  text-transform: uppercase;
-  color: #6b7488;
-  pointer-events: none;
-}
 
 .copy-btn {
   position: absolute;
@@ -666,26 +632,14 @@ html[data-theme="dark"] .doc :not(pre) > code {
 .home { max-width: 820px; margin: 0 auto; padding: 56px 40px 70px; }
 
 .home__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
+  display: inline-block;
   font-size: 11.5px;
-  font-weight: 550;
-  letter-spacing: .8px;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  padding: 4px 10px;
-  border-radius: 99px;
-  margin-bottom: 22px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  color: var(--text-3);
+  margin-bottom: 18px;
 }
-.home__eyebrow::before {
-  content: "";
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-}
+.home__eyebrow::before { content: none; }
 
 .home h1 {
   font-size: 40px;
@@ -694,12 +648,13 @@ html[data-theme="dark"] .doc :not(pre) > code {
   letter-spacing: -1px;
   margin: 0 0 18px;
   max-width: 15em;
+  border-bottom: none;
+  padding-bottom: 0;
 }
 .home h1 span {
-  background: linear-gradient(100deg, var(--accent), #8b5cf6 55%, #ec4899);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-2);
+  -webkit-text-fill-color: var(--text-2);
+  background: none;
 }
 
 .home__lead {
@@ -750,31 +705,10 @@ html[data-theme="dark"] .doc :not(pre) > code {
   transform: translateY(-1px);
 }
 
-.home__stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  margin-bottom: 46px;
-}
-.stat {
-  background: var(--surface);
-  padding: 16px 18px;
-}
-.stat__num {
-  font-size: 22px;
-  font-weight: 680;
-  letter-spacing: -.5px;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-.stat__label {
-  font-size: 11.5px;
+.home__meta {
+  font-size: 12.5px;
   color: var(--text-3);
-  margin-top: 2px;
+  margin: 0 0 38px;
 }
 
 .home__section-title {
@@ -1148,12 +1082,10 @@ html[data-theme="dark"] .doc :not(pre) > code {
   .home { padding: 34px 22px 50px; }
   .home h1 { font-size: 29px; letter-spacing: -.6px; }
   .home__lead { font-size: 15px; }
-  .home__stats { grid-template-columns: repeat(2, 1fr); }
   .cards { grid-template-columns: 1fr; }
   .doc-footer__inner { padding: 22px 22px 30px; }
   .doc h1 { font-size: 25px; }
   .doc h2 { font-size: 19px; margin-top: 36px; }
-  .doc h2::after { display: none; }
 
   /* 窄屏让表格列可以压缩换行，而不是横向撑出屏幕 */
   .doc table { font-size: 12.5px; }

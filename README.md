@@ -1,33 +1,34 @@
 # AI 应用学习笔记
 
-一份关于「用 AI 做项目」的实操笔记站点，记录从配置环境到项目上线的完整流程。
+把 DeepSeek 接进 Codex，写一个能跑的页面，推到 GitHub 上拿到一个能打开的链接。这份笔记记的是这一路的实际步骤。
+
+线上地址：https://zengjia12.github.io/ai-learning-notes/
 
 ## 内容
 
-| 章节 | 主题 |
+| 章节 | 内容 |
 | --- | --- |
-| 01 | 学习路线图：整体流程与时间分布 |
+| 01 | 开始之前：整体顺序、需要准备的东西 |
 | 02 | 环境准备：Node.js、Git、VS Code、终端 |
-| 03 | 把 DeepSeek 配置到 Codex：一键脚本与手动配置 |
-| 04 | 创建你的第一个项目：目录结构、本地预览、`git init` |
-| 05 | 用 AI 结对编程：怎么把需求说清楚 |
-| 06 | 把作业上传到作业提交站：命名、打包、自检清单 |
-| 07 | 把项目部署到 GitHub：建仓、push、GitHub Pages |
-| 08 | Git 命令速查与场景手册 |
-| 09 | 常见问题与术语表 |
+| 03 | 把 DeepSeek 配进 Codex：一键脚本与手动配置 |
+| 04 | 建一个项目：目录结构、本地预览、`git init` |
+| 05 | 让 AI 帮改代码：怎么把需求说清楚 |
+| 06 | 把项目推到 GitHub：建仓、push、GitHub Pages |
+| 07 | Git 常用命令：按场景查 |
+| 08 | 零散问题：报错、术语 |
 
-## 技术实现
+## 实现
 
-纯静态站点，零运行时依赖。
+纯静态，没有运行时依赖。
 
-- 原生 HTML / CSS / JavaScript，不使用任何框架或构建工具
-- 内容存放在 `content/*.md`，由 `build.mjs` 编译成 `assets/js/content.js`
-- 支持深色模式、关键词搜索（`/` 或 `Ctrl+K`）、章节目录、阅读进度记录、代码块一键复制
-- 响应式布局，适配移动端
+- 原生 HTML / CSS / JavaScript，不用框架也不用构建工具
+- 内容写在 `content/*.md`，`build.mjs` 编译成 `assets/js/content.js`
+- 带深色模式、关键词搜索（`/` 或 `Ctrl+K`）、章节导航、阅读进度、代码块复制
+- 移动端可用
 
-## 本地运行
+## 本地看
 
-直接双击 `index.html` 即可打开，或起一个本地服务器：
+直接双击 `index.html`，或者起个服务：
 
 ```bash
 npx serve .
@@ -35,57 +36,48 @@ npx serve .
 python -m http.server 8000
 ```
 
-## 修改内容
+## 改内容
 
-1. 编辑 `content/` 下对应的 `.md` 文件
-2. 重新生成数据：
+编辑 `content/` 下对应的 md 文件，然后重新生成：
 
 ```bash
 node build.mjs
 ```
 
-3. 刷新页面查看效果
-
-`build.mjs` 支持的 Markdown 语法：标题、段落、列表（含任务清单）、表格、代码块、引用、分割线，以及自定义提示框：
+`build.mjs` 支持标题、段落、列表（含任务清单）、表格、代码块、引用、分割线，以及一种提示框写法：
 
 ```markdown
-::: tip 标题
+::: warn 标题
 内容
 :::
 ```
 
-可用类型：`tip`、`warn`、`danger`、`info`。
+类型有 `tip`、`warn`、`danger`、`info`，不写类型会当普通提示处理。
 
-## 目录结构
+## 目录
 
 ```text
 .
 ├─ index.html              页面骨架
-├─ build.mjs               Markdown → content.js 构建脚本
-├─ content/                笔记源文件（Markdown）
+├─ build.mjs               Markdown → content.js
+├─ content/                笔记源文件
 ├─ assets/
 │  ├─ css/style.css        样式
 │  └─ js/
-│     ├─ content.js        自动生成，勿手动编辑
-│     └─ app.js            路由、搜索、主题、目录等交互
+│     ├─ content.js        自动生成，不要手改
+│     └─ app.js            路由、搜索、主题、目录
 └─ .gitignore
 ```
 
 ## 部署
 
-站点已发布在 GitHub Pages：
+已经挂在 GitHub Pages 上，仓库是 https://github.com/Zengjia12/ai-learning-notes 。
 
-```text
-https://zengjia12.github.io/ai-learning-notes/
-```
-
-仓库地址：https://github.com/Zengjia12/ai-learning-notes
-
-更新流程：
+以后更新：
 
 ```bash
 node build.mjs
 git add .
-git commit -m "docs: 更新笔记内容"
+git commit -m "docs: 更新笔记"
 git push
 ```

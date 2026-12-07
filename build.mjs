@@ -44,9 +44,7 @@ const CALLOUT_DEFAULT = { tip: '提示', warn: '注意', danger: '重要', info:
 
 function renderCodeBlock(lines, lang) {
   const code = lines.join('\n');
-  const langLabel = lang ? `<span class="code-lang">${escapeHtml(lang)}</span>` : '';
   return `<div class="code-block" data-lang="${escapeHtml(lang || '')}">
-  ${langLabel}
   <button class="copy-btn" type="button" aria-label="复制代码">复制</button>
   <pre><code class="language-${escapeHtml(lang || 'plain')}">${escapeHtml(code)}</code></pre>
 </div>`;
@@ -220,15 +218,14 @@ function parseBlocks(lines, headings, usedIds) {
 /* ---------------- 组装 ---------------- */
 
 const ORDER_TITLES = {
-  '00-roadmap': '学习路线图',
+  '00-roadmap': '开始之前',
   '01-env': '环境准备',
-  '02-deepseek-codex': 'DeepSeek × Codex',
-  '03-create-project': '创建项目',
-  '04-ai-pairing': 'AI 结对编程',
-  '05-submit': '作业提交',
-  '06-deploy-github': '部署到 GitHub',
-  '07-git-cheatsheet': 'Git 速查',
-  '08-faq': '常见问题',
+  '02-deepseek-codex': 'DeepSeek 配进 Codex',
+  '03-create-project': '建一个项目',
+  '04-ai-pairing': '让 AI 帮改代码',
+  '06-deploy-github': '推到 GitHub',
+  '07-git-cheatsheet': 'Git 常用命令',
+  '08-faq': '零散问题',
 };
 
 const files = readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.md')).sort();
