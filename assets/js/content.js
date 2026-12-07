@@ -208,7 +208,7 @@ window.NOTES_DATA = {
       ]
     },
     {
-      "key": "06-deploy-github",
+      "key": "05-deploy-github",
       "shortTitle": "推到 GitHub",
       "title": "把项目推到 GitHub",
       "excerpt": "部署有两层意思：代码能在 GitHub 上看到，别人也能通过网址打开。GitHub Pages 让这两件事一次做完，还免费。",
@@ -263,7 +263,7 @@ window.NOTES_DATA = {
       ]
     },
     {
-      "key": "07-git-cheatsheet",
+      "key": "06-git-cheatsheet",
       "shortTitle": "Git 常用命令",
       "title": "Git 常用命令",
       "excerpt": "按场景记比按字母顺序背有用。下面都是\"我想做某件事，敲什么\"。",
@@ -333,7 +333,7 @@ window.NOTES_DATA = {
       ]
     },
     {
-      "key": "08-faq",
+      "key": "07-faq",
       "shortTitle": "零散问题",
       "title": "一些零散问题",
       "excerpt": "这里放那些放在正文里太啰嗦、但又确实会被问到的东西。",

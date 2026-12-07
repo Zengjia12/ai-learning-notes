@@ -223,9 +223,9 @@ const ORDER_TITLES = {
   '02-deepseek-codex': 'DeepSeek 配进 Codex',
   '03-create-project': '建一个项目',
   '04-ai-pairing': '让 AI 帮改代码',
-  '06-deploy-github': '推到 GitHub',
-  '07-git-cheatsheet': 'Git 常用命令',
-  '08-faq': '零散问题',
+  '05-deploy-github': '推到 GitHub',
+  '06-git-cheatsheet': 'Git 常用命令',
+  '07-faq': '零散问题',
 };
 
 const files = readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.md')).sort();
