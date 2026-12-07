@@ -271,3 +271,12 @@ git push -u origin main
 - [ ] Pages 的 Source 设为 `main` / `/ (root)`
 - [ ] 能打开 `https://用户名.github.io/仓库名/` 且样式正常
 - [ ] 知道改完代码怎么更新（add / commit / push）
+
+::: tip 这份笔记就是活例子
+你现在看的这个网站，就是用上面这套流程部署的：
+
+- 仓库：`https://github.com/Zengjia12/ai-learning-notes`
+- 线上：`https://zengjia12.github.io/ai-learning-notes/`
+
+从建仓库到能在浏览器打开，全程不到十分钟。第一次配置 Pages 时构建花了约一分钟，之后每次 push 大约半分钟生效。
+:::

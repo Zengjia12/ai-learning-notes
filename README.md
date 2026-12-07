@@ -76,8 +76,10 @@ node build.mjs
 站点已发布在 GitHub Pages：
 
 ```text
-https://<用户名>.github.io/<仓库名>/
+https://zengjia12.github.io/ai-learning-notes/
 ```
+
+仓库地址：https://github.com/Zengjia12/ai-learning-notes
 
 更新流程：
 
