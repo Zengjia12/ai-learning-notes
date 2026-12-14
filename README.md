@@ -16,6 +16,7 @@
 | 06 | 把项目推到 GitHub：建仓、push、GitHub Pages |
 | 07 | Git 常用命令：按场景查 |
 | 08 | 零散问题：报错、术语 |
+| 09 | 把 microeco 扩增子分析工作流做成 Codex Skill |
 
 ## 实现
 

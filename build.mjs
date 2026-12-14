@@ -226,6 +226,7 @@ const ORDER_TITLES = {
   '05-deploy-github': '推到 GitHub',
   '06-git-cheatsheet': 'Git 常用命令',
   '07-faq': '零散问题',
+  '08-microeco-amplicon-analysis': '扩增子分析 Skill',
 };
 
 const files = readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.md')).sort();
